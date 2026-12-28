@@ -2,3 +2,7 @@ node_modules/
 .env
 uploads/events/*
 uploads/avatars/*
+.env.*
+!.env.example
+.vercel/
+*.log

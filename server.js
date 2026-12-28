@@ -16,7 +16,7 @@ const { HOME } = require('./controllers/authController');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const SECURE = String(process.env.BASE_URL || '').startsWith('https');
+const SECURE = process.env.VERCEL === '1' || String(process.env.BASE_URL || '').startsWith('https');
 if (SECURE) app.set('trust proxy', 1);
 
 // ---------- Security headers (CSP allows only our own scripts + cdnjs for the QR-scanner fallback) ----------
@@ -96,6 +96,17 @@ Object.entries(PAGES).forEach(([route, roles]) => {
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Lightweight deployment/database health check. Does not expose credentials.
+app.get('/api/health', async (req, res) => {
+  try {
+    await db.query('SELECT 1');
+    res.json({ ok: true, app: 'SpeedTix', database: 'connected' });
+  } catch (err) {
+    console.error('SpeedTix health check database error:', err.message);
+    res.status(503).json({ ok: false, app: 'SpeedTix', database: 'unavailable' });
+  }
+});
+
 // ---------- API ----------
 const tooMany = { message: 'Too many attempts. Please wait a few minutes and try again.' };
 app.use('/api', rateLimit({ windowMs: 10 * 60 * 1000, limit: 1500, standardHeaders: true, legacyHeaders: false, message: tooMany }));
@@ -150,23 +161,28 @@ async function setDefaultPasswords() {
 }
 
 async function start() {
+  // This startup routine is for a persistent local/server host only.
+  // Vercel imports the Express app as a serverless function and must not
+  // run migrations, terminate the process, open a listening socket or start timers.
   try {
     await db.query('SELECT 1');
   } catch (err) {
     console.error('\nCould not connect to the MySQL database.');
-    console.error('1) Is MySQL running?  2) Did you import database/eventhub.sql?  3) Are the DB_* values in .env correct?');
+    console.error('Check DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME and DB_SSL.');
     console.error('Details:', err.message, '\n');
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
   try {
     await migrate();
     await setDefaultPasswords();
   } catch (err) {
     console.error('\nDatabase upgrade failed:', err.message);
-    console.error('Your existing data was not deleted. Fix the problem above and start the server again (the upgrade is safe to repeat).\n');
-    process.exit(1);
+    console.error('Run the migration after checking the database configuration.\n');
+    process.exitCode = 1;
+    return;
   }
-  app.listen(PORT, () => {
+  const server = app.listen(PORT, () => {
     console.log(`SpeedTix is running at http://localhost:${PORT}`);
     console.log(`[SpeedTix Payments] Mode: ${String(process.env.PAYMENTS_MODE || 'simulation').toLowerCase()}`);
     if (String(process.env.PAYMENTS_MODE || '').toLowerCase() === 'live') {
@@ -175,8 +191,16 @@ async function start() {
     }
   });
 
-  // Background job: expire unpaid holds + seat locks, waitlist windows, reminders, mark finished events
-  setInterval(() => orders.expireStale().catch((e) => console.error('Background job failed:', e.message)), 60 * 1000);
+  // Background jobs are only suitable for a persistent host, not Vercel functions.
+  const job = setInterval(() => orders.expireStale().catch((e) => console.error('Background job failed:', e.message)), 60 * 1000);
+  if (job.unref) job.unref();
+  return server;
 }
 
-start();
+// Vercel imports this file and invokes the exported Express app.
+// Local development continues to use: npm start
+if (require.main === module) {
+  start();
+}
+
+module.exports = app;

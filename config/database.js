@@ -8,6 +8,8 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'eventhub',
+  // TiDB Cloud and many managed MySQL providers require TLS. Set DB_SSL=true.
+  ssl: String(process.env.DB_SSL || '').toLowerCase() === 'true' ? { minVersion: 'TLSv1.2' } : undefined,
   waitForConnections: true,
   connectionLimit: 10,
   dateStrings: true,     // DATE/TIME/TIMESTAMP columns come back as plain strings

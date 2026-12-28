@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | SpeedTix</title>
+  <meta name="description" content="Browse and search upcoming events in Kenya. Filter by category, date, price and location.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%9F%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+  <main>
+    <div class="page-header"><div class="container"><h1>Browse Events</h1><p>Find the perfect event for you</p></div></div>
+    <div class="container page-body">
+      <div class="filters" role="search">
+        <div><label for="searchInput">Search</label><input type="search" id="searchInput" placeholder="Event, venue or keyword"></div>
+        <div><label for="categoryFilter">Category</label><select id="categoryFilter"><option value="">All categories</option></select></div>
+        <div><label for="cityFilter">Location / city</label><input id="cityFilter" placeholder="e.g. Nairobi"></div>
+        <div><label for="sortFilter">Sort by</label><select id="sortFilter"><option value="date">Date</option><option value="popular">Most popular</option><option value="newest">Newest</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select></div>
+        <div><label for="fromFilter">From date</label><input type="date" id="fromFilter"></div>
+        <div><label for="toFilter">To date</label><input type="date" id="toFilter"></div>
+        <div><label for="priceMin">Min price (KSh)</label><input type="number" id="priceMin" min="0" placeholder="0"></div>
+        <div><label for="priceMax">Max price (KSh)</label><input type="number" id="priceMax" min="0" placeholder="Any"></div>
+        <div><label for="formatFilter">Format</label><select id="formatFilter"><option value="">Any</option><option value="physical">In person</option><option value="virtual">Online</option><option value="hybrid">Hybrid</option></select></div>
+        <div><label for="kindFilter">Event type</label><select id="kindFilter"><option value="">Any</option><option>Conference</option><option>Concert</option><option>Workshop</option><option>Festival</option><option>Meetup</option><option>Sports match</option><option>Exhibition</option><option>Party</option><option>Other</option></select></div>
+        <div></div>
+        <button class="btn btn-outline-dark" id="clearFilters" type="button">Clear filters</button>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="grid grid-4" id="eventsList"></div>
+      <div id="pager"></div>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script src="/js/main.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/events.js"></script>
+</body>
+</html>

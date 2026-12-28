@@ -1,0 +1,17 @@
+SpeedTix login/session cookie fix
+
+This build changes express-session cookie secure handling from a value derived
+solely from BASE_URL to secure: 'auto'. This allows HTTP localhost development
+to use its session cookie while still setting Secure cookies on HTTPS requests
+(when Express is configured to trust the reverse proxy).
+
+Install:
+1. Stop the existing SpeedTix server (Ctrl+C).
+2. Back up your current D:\speedtix folder.
+3. Extract this ZIP and use the included speedtix folder.
+4. Copy your existing .env file into the extracted project; do not replace it.
+5. Run: cd D:\speedtix ; npm start
+6. Open http://localhost:3000/login.html in a new Incognito window or clear
+   localhost site data once, then test login.
+
+No database files, user records, passwords, or M-Pesa configuration are changed.

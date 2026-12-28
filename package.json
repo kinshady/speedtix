@@ -1,0 +1,30 @@
+{
+  "name": "speedtix",
+  "version": "2.1.0",
+  "description": "SpeedTix - event management and ticketing platform (4 roles: super admin, organizer, staff, attendee)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node database/migrate.js",
+    "test": "node tests/run-all.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "helmet": "^7.1.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.9.7",
+    "nodemailer": "^6.10.1",
+    "pdfkit": "^0.15.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.33.5"
+  }
+}

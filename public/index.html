@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | SpeedTix</title>
+  <meta name="description" content="Discover events, buy tickets in a few clicks and get a QR ticket on your phone. Events in Kenya on SpeedTix.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%9F%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Discover. Book. Experience.</h1>
+        <p>Find amazing events and secure your tickets in just a few clicks.</p>
+        <div class="hero-buttons">
+          <a href="/events.html" class="btn btn-primary">Explore Events</a>
+          <a href="/register.html" class="btn btn-outline">Get Started</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Featured Events</h2>
+        <p class="section-sub">Don't miss these popular events</p>
+        <div class="grid grid-3" id="featuredEvents"></div>
+        <p style="text-align:center;margin-top:30px"><a href="/events.html" class="btn btn-outline-dark">View All Events</a></p>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <h2 class="section-title">Categories</h2>
+        <p class="section-sub">Find events that match your interests</p>
+        <div class="categories" id="categoryGrid">
+          <a class="category-card" href="/events.html?category=Music"><span class="icon" aria-hidden="true">🎵</span>Music</a>
+          <a class="category-card" href="/events.html?category=Sports"><span class="icon" aria-hidden="true">⚽</span>Sports</a>
+          <a class="category-card" href="/events.html?category=Conferences"><span class="icon" aria-hidden="true">🎤</span>Conferences</a>
+          <a class="category-card" href="/events.html?category=Business"><span class="icon" aria-hidden="true">💼</span>Business</a>
+          <a class="category-card" href="/events.html?category=Entertainment"><span class="icon" aria-hidden="true">🎭</span>Entertainment</a>
+          <a class="category-card" href="/events.html?category=Festivals"><span class="icon" aria-hidden="true">🎉</span>Festivals</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" id="recommendedTitle">Popular right now</h2>
+        <p class="section-sub">Suggestions based on what people (and you) enjoy</p>
+        <div class="grid grid-3" id="recommended"></div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">Three simple steps to your next experience</p>
+        <div class="steps">
+          <div class="step"><div class="step-number">1</div><h3>Find an Event</h3><p>Browse or search events by category, date, price or location.</p></div>
+          <div class="step"><div class="step-number">2</div><h3>Buy Your Ticket</h3><p>Pick your tickets or seats and pay with M-Pesa or card.</p></div>
+          <div class="step"><div class="step-number">3</div><h3>Enjoy the Event</h3><p>Show your QR ticket at the gate - it is scanned in a second.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About SpeedTix</h2>
+        <p class="about-text">SpeedTix is a platform for managing events and selling tickets online. Organizers publish events, sell tickets, manage staff and watch their sales live. Attendees discover events, pay with M-Pesa and keep their QR tickets on their phone. Event staff scan tickets at the gate with the phone camera.</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-sub">We'd love to hear from you</p>
+        <div class="contact-cards" id="contactCards">
+          <div class="info-card"><div class="icon" aria-hidden="true">📍</div><h3>Address</h3><p>Kenyatta Avenue, Nairobi, Kenya</p></div>
+          <div class="info-card"><div class="icon" aria-hidden="true">📧</div><h3>Email</h3><p>support@speedtix.co.ke</p></div>
+          <div class="info-card"><div class="icon" aria-hidden="true">📞</div><h3>Phone</h3><p>+254 700 000 000</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script src="/js/main.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/events.js"></script>
+</body>
+</html>
